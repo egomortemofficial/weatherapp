@@ -1,0 +1,144 @@
+<!doctype html>
+<html
+    lang="fa"
+    dir="rtl"
+>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <title>وضعیت آب‌وهوا</title>
+        <link
+            rel="stylesheet"
+            href="style.css"
+        />
+        <script
+            src="script.js"
+            defer
+        ></script>
+    </head>
+    <body>
+        <main class="weather-card">
+            <h1 class="weather-card__title">آب‌وهوا</h1>
+
+            <!-- ========== جستجو ========== -->
+            <form
+                class="search-form"
+                id="search-form"
+            >
+                <input
+                    class="search-form__input"
+                    id="city-input"
+                    type="text"
+                    placeholder="نام شهر (مثلاً Tehran)"
+                    autocomplete="off"
+                    required
+                />
+                <button
+                    class="search-form__button"
+                    id="search-button"
+                    type="submit"
+                >
+                    جستجو
+                </button>
+            </form>
+
+            <!-- ========== پیام‌ها ========== -->
+            <p
+                class="message message--loading hidden"
+                id="loading-message"
+            >
+                در حال دریافت اطلاعات...
+            </p>
+            <p
+                class="message message--error hidden"
+                id="error-message"
+            >
+                شهر پیدا نشد!
+            </p>
+
+            <!-- ========== نتیجه (مقادیر داخلش نمونه‌ست) ========== -->
+            <section
+                class="weather-result"
+                id="weather-result"
+            >
+                <div class="weather-result__location">
+                    <h2
+                        class="weather-result__city"
+                        id="city-name"
+                    >
+                        Tehran
+                    </h2>
+                    <span
+                        class="weather-result__country"
+                        id="country-code"
+                        >IR</span
+                    >
+                </div>
+
+                <div class="weather-result__main">
+                    <img
+                        class="weather-result__icon"
+                        id="weather-icon"
+                        src="https://openweathermap.org/img/wn/01d@2x.png"
+                        alt="آیکون وضعیت هوا"
+                    />
+                    <p
+                        class="weather-result__temp"
+                        id="temperature"
+                    >
+                        24°C
+                    </p>
+                </div>
+
+                <p
+                    class="weather-result__description"
+                    id="weather-description"
+                >
+                    آسمان صاف
+                </p>
+
+                <!-- ========== جزئیات ========== -->
+                <div class="weather-details">
+                    <div class="weather-details__item">
+                        <span class="weather-details__label">احساس دما</span>
+                        <span
+                            class="weather-details__value"
+                            id="feels-like"
+                            >22°C</span
+                        >
+                    </div>
+
+                    <div class="weather-details__item">
+                        <span class="weather-details__label">رطوبت</span>
+                        <span
+                            class="weather-details__value"
+                            id="humidity"
+                            >35%</span
+                        >
+                    </div>
+
+                    <div class="weather-details__item">
+                        <span class="weather-details__label">سرعت باد</span>
+                        <span
+                            class="weather-details__value"
+                            id="wind-speed"
+                            >3.5 m/s</span
+                        >
+                    </div>
+
+                    <div class="weather-details__item">
+                        <span class="weather-details__label">فشار هوا</span>
+                        <span
+                            class="weather-details__value"
+                            id="pressure"
+                            >1015 hPa</span
+                        >
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
