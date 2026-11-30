@@ -13,11 +13,26 @@ const searchForm = document.getElementById("search-form");
 const apiKey = "bc4ddfb204a04f79b95170253263011";
 
 async function getWeather() {
-    var weatherResault = await fetch(
-        `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${cityInput.value}`,
-    );
-    var jsonResault = await weatherResault.json();
-    console.log(jsonResault);
+    var weatherResault = await (
+        await fetch(
+            `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${cityInput.value}&lang=fa`,
+        )
+    ).json();
+    console.log(weatherResault);
+
+    setInfo(weatherResault);
+}
+
+function setInfo(data) {
+    cityName.innerHTML = data.location.name;
+    countryCode.innerHTML = data.location.country;
+    temperature.innerHTML = data.current.temp_c + " °C";
+    feelsLike.innerHTML = data.current.feelslike_c + " °C";
+    humidity.innerHTML = data.current.humidity + " %";
+    windSpeed.innerHTML = data.current.wind_kph + " km/h";
+    pressure.innerHTML = data.current.pressure_mb + " hPa";
+    description.innerHTML = data.current.condition.text;
+    icon.innerHTML = data.current.condition.icon;
 }
 
 searchForm.addEventListener("submit", (event) => {
